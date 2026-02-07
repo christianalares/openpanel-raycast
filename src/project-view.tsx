@@ -1,7 +1,7 @@
 import { List, Icon, ActionPanel, Action, Detail, Image } from "@raycast/api";
 import { useCachedPromise } from "@raycast/utils";
 import { createOpenpanelClient } from "./lib/create-openpanel-client";
-import type { Project, CountryData, RegionData, CityData, PageData } from "./lib/openpanel-sdk";
+import type { Project, PageData } from "./lib/openpanel-sdk";
 import { useState } from "react";
 import { getCountryFlag, getCountryName } from "./utils/country-flags";
 import { useTimeRangeStore } from "./store/time-range-store";
@@ -38,7 +38,7 @@ function OverviewSection({ project }: { project: Project }) {
       const client = createOpenpanelClient();
       return client.getMetrics(projectId, "7d");
     },
-    [project.id]
+    [project.id],
   );
 
   const { data: live } = useCachedPromise(
@@ -46,7 +46,7 @@ function OverviewSection({ project }: { project: Project }) {
       const client = createOpenpanelClient();
       return client.getLiveVisitors(projectId);
     },
-    [project.id]
+    [project.id],
   );
 
   if (isLoading) {
@@ -94,17 +94,22 @@ ${live ? `| **Live Visitors** | ${live.visitors} |` : ""}
             url={`https://dashboard.openpanel.dev/${project.organizationId}/${project.id}`}
             title="Open in Dashboard"
           />
-          <Action.CopyToClipboard
-            title="Copy Project ID"
-            content={project.id}
-          />
+          <Action.CopyToClipboard title="Copy Project ID" content={project.id} />
         </ActionPanel>
       }
     />
   );
 }
 
-function RegionsView({ project, countryName, countryCode }: { project: Project; countryName: string; countryCode: string }) {
+function RegionsView({
+  project,
+  countryName,
+  countryCode,
+}: {
+  project: Project;
+  countryName: string;
+  countryCode: string;
+}) {
   const displayCountryName = getCountryName(countryName);
   const { selectedRange, setSelectedRange } = useTimeRangeStore();
 
@@ -113,7 +118,7 @@ function RegionsView({ project, countryName, countryCode }: { project: Project; 
       const client = createOpenpanelClient();
       return client.getRegions(projectId, range, 50);
     },
-    [project.id, selectedRange]
+    [project.id, selectedRange],
   );
 
   const flag = getCountryFlag(countryCode);
@@ -122,25 +127,26 @@ function RegionsView({ project, countryName, countryCode }: { project: Project; 
   const countryNameFromCode = getCountryName(countryCode);
   const normalize = (str: string) => str.toLowerCase().trim();
 
-  const filteredData = regions?.filter((item) => {
-    const prefix = item.prefix;
-    if (!prefix) {
-      return false;
-    }
+  const filteredData =
+    regions?.filter((item) => {
+      const prefix = item.prefix;
+      if (!prefix) {
+        return false;
+      }
 
-    const normalizedPrefix = normalize(prefix);
-    const normalizedCountryName = normalize(countryName);
-    const normalizedCountryCode = normalize(countryCode);
-    const normalizedCountryNameFromCode = normalize(countryNameFromCode);
+      const normalizedPrefix = normalize(prefix);
+      const normalizedCountryName = normalize(countryName);
+      const normalizedCountryCode = normalize(countryCode);
+      const normalizedCountryNameFromCode = normalize(countryNameFromCode);
 
-    return (
-      normalizedPrefix === normalizedCountryName ||
-      normalizedPrefix === normalizedCountryCode ||
-      normalizedPrefix === normalizedCountryNameFromCode ||
-      normalizedPrefix.startsWith(normalizedCountryName) ||
-      normalizedCountryName.startsWith(normalizedPrefix)
-    );
-  }) || [];
+      return (
+        normalizedPrefix === normalizedCountryName ||
+        normalizedPrefix === normalizedCountryCode ||
+        normalizedPrefix === normalizedCountryNameFromCode ||
+        normalizedPrefix.startsWith(normalizedCountryName) ||
+        normalizedCountryName.startsWith(normalizedPrefix)
+      );
+    }) || [];
 
   return (
     <List
@@ -197,10 +203,7 @@ function RegionsView({ project, countryName, countryCode }: { project: Project; 
                       url={`https://dashboard.openpanel.dev/${project.organizationId}/${project.id}`}
                       title="Open in Dashboard"
                     />
-                    <Action.CopyToClipboard
-                      title="Copy Region Name"
-                      content={displayName}
-                    />
+                    <Action.CopyToClipboard title="Copy Region Name" content={displayName} />
                   </ActionPanel>
                 }
               />
@@ -212,7 +215,15 @@ function RegionsView({ project, countryName, countryCode }: { project: Project; 
   );
 }
 
-function CitiesView({ project, countryName, countryCode }: { project: Project; countryName: string; countryCode: string }) {
+function CitiesView({
+  project,
+  countryName,
+  countryCode,
+}: {
+  project: Project;
+  countryName: string;
+  countryCode: string;
+}) {
   const displayCountryName = getCountryName(countryName);
   const { selectedRange, setSelectedRange } = useTimeRangeStore();
 
@@ -221,7 +232,7 @@ function CitiesView({ project, countryName, countryCode }: { project: Project; c
       const client = createOpenpanelClient();
       return client.getCities(projectId, range, 50);
     },
-    [project.id, selectedRange]
+    [project.id, selectedRange],
   );
 
   const flag = getCountryFlag(countryCode);
@@ -230,25 +241,26 @@ function CitiesView({ project, countryName, countryCode }: { project: Project; c
   const countryNameFromCode = getCountryName(countryCode);
   const normalize = (str: string) => str.toLowerCase().trim();
 
-  const filteredData = cities?.filter((item) => {
-    const prefix = item.prefix;
-    if (!prefix) {
-      return false;
-    }
+  const filteredData =
+    cities?.filter((item) => {
+      const prefix = item.prefix;
+      if (!prefix) {
+        return false;
+      }
 
-    const normalizedPrefix = normalize(prefix);
-    const normalizedCountryName = normalize(countryName);
-    const normalizedCountryCode = normalize(countryCode);
-    const normalizedCountryNameFromCode = normalize(countryNameFromCode);
+      const normalizedPrefix = normalize(prefix);
+      const normalizedCountryName = normalize(countryName);
+      const normalizedCountryCode = normalize(countryCode);
+      const normalizedCountryNameFromCode = normalize(countryNameFromCode);
 
-    return (
-      normalizedPrefix === normalizedCountryName ||
-      normalizedPrefix === normalizedCountryCode ||
-      normalizedPrefix === normalizedCountryNameFromCode ||
-      normalizedPrefix.startsWith(normalizedCountryName) ||
-      normalizedCountryName.startsWith(normalizedPrefix)
-    );
-  }) || [];
+      return (
+        normalizedPrefix === normalizedCountryName ||
+        normalizedPrefix === normalizedCountryCode ||
+        normalizedPrefix === normalizedCountryNameFromCode ||
+        normalizedPrefix.startsWith(normalizedCountryName) ||
+        normalizedCountryName.startsWith(normalizedPrefix)
+      );
+    }) || [];
 
   return (
     <List
@@ -305,10 +317,7 @@ function CitiesView({ project, countryName, countryCode }: { project: Project; c
                       url={`https://dashboard.openpanel.dev/${project.organizationId}/${project.id}`}
                       title="Open in Dashboard"
                     />
-                    <Action.CopyToClipboard
-                      title="Copy City Name"
-                      content={displayName}
-                    />
+                    <Action.CopyToClipboard title="Copy City Name" content={displayName} />
                   </ActionPanel>
                 }
               />
@@ -320,16 +329,20 @@ function CitiesView({ project, countryName, countryCode }: { project: Project; c
   );
 }
 
-function CountryDetailView({ project, countryName, countryCode }: { project: Project; countryName: string; countryCode: string }) {
+function CountryDetailView({
+  project,
+  countryName,
+  countryCode,
+}: {
+  project: Project;
+  countryName: string;
+  countryCode: string;
+}) {
   // Get the display name for the country
   const displayCountryName = getCountryName(countryName);
-  const flag = getCountryFlag(countryCode);
 
   return (
-    <List
-      navigationTitle={displayCountryName}
-      searchBarPlaceholder="Select a view..."
-    >
+    <List navigationTitle={displayCountryName} searchBarPlaceholder="Select a view...">
       <List.Section title="Geographic Data">
         <List.Item
           title="Regions"
@@ -371,7 +384,7 @@ function PagesSection({ project }: { project: Project }) {
       const client = createOpenpanelClient();
       return client.getPages(projectId, range, 100, search);
     },
-    [project.id, selectedRange, searchText || undefined]
+    [project.id, selectedRange, searchText || undefined],
   );
 
   const formatDuration = (minutes: number) => {
@@ -469,14 +482,8 @@ function PagesSection({ project }: { project: Project }) {
                   url={`https://dashboard.openpanel.dev/${project.organizationId}/${project.id}/pages`}
                   title="Open in Dashboard"
                 />
-                <Action.CopyToClipboard
-                  title="Copy Page Path"
-                  content={fullPath}
-                />
-                <Action.CopyToClipboard
-                  title="Copy Page Title"
-                  content={pageTitle}
-                />
+                <Action.CopyToClipboard title="Copy Page Path" content={fullPath} />
+                <Action.CopyToClipboard title="Copy Page Title" content={pageTitle} />
               </ActionPanel>
             }
           />
@@ -494,7 +501,7 @@ function CountriesSection({ project }: { project: Project }) {
       const client = createOpenpanelClient();
       return client.getCountries(projectId, range, 50);
     },
-    [project.id, selectedRange]
+    [project.id, selectedRange],
   );
 
   return (
@@ -559,10 +566,7 @@ function CountriesSection({ project }: { project: Project }) {
                   url={`https://dashboard.openpanel.dev/${project.organizationId}/${project.id}`}
                   title="Open in Dashboard"
                 />
-                <Action.CopyToClipboard
-                  title="Copy Country Name"
-                  content={name}
-                />
+                <Action.CopyToClipboard title="Copy Country Name" content={name} />
               </ActionPanel>
             }
           />
@@ -573,7 +577,7 @@ function CountriesSection({ project }: { project: Project }) {
 }
 
 export default function ProjectView({ project }: ProjectViewProps) {
-  const [selectedSection, setSelectedSection] = useState<string | null>(null);
+  const [selectedSection] = useState<string | null>(null);
 
   const sections: ProjectSection[] = [
     {
@@ -609,10 +613,7 @@ export default function ProjectView({ project }: ProjectViewProps) {
   }
 
   return (
-    <List
-      navigationTitle={project.name}
-      searchBarPlaceholder="Search sections..."
-    >
+    <List navigationTitle={project.name} searchBarPlaceholder="Search sections...">
       {sections.map((section) => (
         <List.Item
           key={section.id}
@@ -641,10 +642,7 @@ export default function ProjectView({ project }: ProjectViewProps) {
                 url={`https://dashboard.openpanel.dev/${project.organizationId}/${project.id}`}
                 title="Open in Dashboard"
               />
-              <Action.CopyToClipboard
-                title="Copy Project ID"
-                content={project.id}
-              />
+              <Action.CopyToClipboard title="Copy Project ID" content={project.id} />
             </ActionPanel>
           }
         />

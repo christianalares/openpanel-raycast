@@ -41,17 +41,13 @@ export default function Command() {
       onError: (error) => {
         console.error("Failed to load projects:", error);
       },
-    }
+    },
   );
 
   const projects = data ?? [];
 
   return (
-    <List
-      isLoading={isLoading}
-      searchBarPlaceholder="Search projects..."
-      navigationTitle="Openpanel Projects"
-    >
+    <List isLoading={isLoading} searchBarPlaceholder="Search projects..." navigationTitle="Openpanel Projects">
       {error && (
         <List.EmptyView
           icon={Icon.ExclamationMark}
@@ -65,11 +61,7 @@ export default function Command() {
         />
       )}
       {!error && !isLoading && projects.length === 0 && (
-        <List.EmptyView
-          icon={Icon.Folder}
-          title="No projects found"
-          description="You don't have any projects yet."
-        />
+        <List.EmptyView icon={Icon.Folder} title="No projects found" description="You don't have any projects yet." />
       )}
       {projects.map((project: Project) => (
         <List.Item
@@ -85,22 +77,13 @@ export default function Command() {
           ]}
           actions={
             <ActionPanel>
-              <Action.Push
-                title="View Project"
-                target={<ProjectView project={project} />}
-              />
+              <Action.Push title="View Project" target={<ProjectView project={project} />} />
               <Action.OpenInBrowser
                 url={`https://dashboard.openpanel.dev/${project.organizationId}/${project.id}`}
                 title="Open in Dashboard"
               />
-              <Action.CopyToClipboard
-                title="Copy Project ID"
-                content={project.id}
-              />
-              <Action.CopyToClipboard
-                title="Copy Project Name"
-                content={project.name}
-              />
+              <Action.CopyToClipboard title="Copy Project ID" content={project.id} />
+              <Action.CopyToClipboard title="Copy Project Name" content={project.name} />
             </ActionPanel>
           }
         />

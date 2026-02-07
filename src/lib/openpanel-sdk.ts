@@ -1,6 +1,6 @@
-import { type Dispatcher, fetch } from 'undici';
+import { type Dispatcher, fetch } from "undici";
 
-export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 export type OpenpanelSDKOptions = {
   baseUrl: string;
@@ -42,7 +42,7 @@ export type ProjectsResponse = {
 export type Client = {
   id: string;
   name: string;
-  type: 'read' | 'write' | 'root';
+  type: "read" | "write" | "root";
   projectId: string;
   organizationId: string;
   ignoreCorsAndSecret: boolean;
@@ -65,7 +65,7 @@ export class OpenpanelSDK {
     baseUrl,
     clientId,
     clientSecret,
-    errorPrefix = 'Openpanel API Error',
+    errorPrefix = "Openpanel API Error",
     dispatcher,
   }: OpenpanelSDKOptions) {
     this.baseUrl = baseUrl;
@@ -77,22 +77,16 @@ export class OpenpanelSDK {
 
   protected getAuthHeaders(): Record<string, string> {
     return {
-      'openpanel-client-id': this.clientId,
-      'openpanel-client-secret': this.clientSecret,
+      "openpanel-client-id": this.clientId,
+      "openpanel-client-secret": this.clientSecret,
     };
   }
 
-  protected async request<T>({
-    method,
-    endpoint,
-    body,
-    headers,
-    query,
-  }: OpenpanelSDKRequestOptions): Promise<T> {
+  protected async request<T>({ method, endpoint, body, headers, query }: OpenpanelSDKRequestOptions): Promise<T> {
     const authHeaders = this.getAuthHeaders();
 
     const mergedHeaders: Record<string, string> = {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       ...authHeaders,
       ...(headers ?? {}),
     };
@@ -126,15 +120,15 @@ export class OpenpanelSDK {
 
   async getProjects(): Promise<Project[]> {
     const response = await this.request<ProjectsResponse>({
-      method: 'GET',
-      endpoint: '/manage/projects',
+      method: "GET",
+      endpoint: "/manage/projects",
     });
     return response.data;
   }
 
   async getProject(projectId: string): Promise<Project> {
     const response = await this.request<{ data: Project }>({
-      method: 'GET',
+      method: "GET",
       endpoint: `/manage/projects/${projectId}`,
     });
     return response.data;
@@ -143,16 +137,16 @@ export class OpenpanelSDK {
   async getClients(projectId?: string): Promise<Client[]> {
     const query = projectId ? { projectId } : undefined;
     const response = await this.request<ClientsResponse>({
-      method: 'GET',
-      endpoint: '/manage/clients',
+      method: "GET",
+      endpoint: "/manage/clients",
       query,
     });
     return response.data;
   }
 
-  async getMetrics(projectId: string, range: string = '7d'): Promise<MetricsResponse> {
+  async getMetrics(projectId: string, range: string = "7d"): Promise<MetricsResponse> {
     return this.request<MetricsResponse>({
-      method: 'GET',
+      method: "GET",
       endpoint: `/insights/${projectId}/metrics`,
       query: { range },
     });
@@ -160,38 +154,38 @@ export class OpenpanelSDK {
 
   async getLiveVisitors(projectId: string): Promise<LiveVisitorsResponse> {
     return this.request<LiveVisitorsResponse>({
-      method: 'GET',
+      method: "GET",
       endpoint: `/insights/${projectId}/live`,
     });
   }
 
-  async getCountries(projectId: string, range: string = '7d', limit: number = 20): Promise<CountryData[]> {
+  async getCountries(projectId: string, range: string = "7d", limit: number = 20): Promise<CountryData[]> {
     return this.request<CountryData[]>({
-      method: 'GET',
+      method: "GET",
       endpoint: `/insights/${projectId}/country`,
       query: { range, limit },
     });
   }
 
-  async getRegions(projectId: string, range: string = '7d', limit: number = 50): Promise<RegionData[]> {
+  async getRegions(projectId: string, range: string = "7d", limit: number = 50): Promise<RegionData[]> {
     return this.request<RegionData[]>({
-      method: 'GET',
+      method: "GET",
       endpoint: `/insights/${projectId}/region`,
       query: { range, limit },
     });
   }
 
-  async getCities(projectId: string, range: string = '7d', limit: number = 50): Promise<CityData[]> {
+  async getCities(projectId: string, range: string = "7d", limit: number = 50): Promise<CityData[]> {
     return this.request<CityData[]>({
-      method: 'GET',
+      method: "GET",
       endpoint: `/insights/${projectId}/city`,
       query: { range, limit },
     });
   }
 
-  async getPages(projectId: string, range: string = '30d', limit: number = 50, search?: string): Promise<PageData[]> {
+  async getPages(projectId: string, range: string = "30d", limit: number = 50, search?: string): Promise<PageData[]> {
     return this.request<PageData[]>({
-      method: 'GET',
+      method: "GET",
       endpoint: `/insights/${projectId}/pages`,
       query: { range, limit, ...(search ? { search } : {}) },
     });

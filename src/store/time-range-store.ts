@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { LocalStorage } from "@raycast/api";
 
-type TimeRange = 
+type TimeRange =
   | "30min"
   | "lastHour"
   | "today"
@@ -44,6 +44,6 @@ export const useTimeRangeStore = create<TimeRangeStore>()(
     {
       name: "openpanel-time-range",
       storage: createJSONStorage(() => raycastStorage),
-    }
-  )
+    },
+  ),
 );

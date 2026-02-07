@@ -68,7 +68,7 @@ const countryCodeToName: Record<string, string> = {
 
 // Reverse mapping: country names to codes
 const countryNameToCode: Record<string, string> = Object.fromEntries(
-  Object.entries(countryCodeToName).map(([code, name]) => [name, code])
+  Object.entries(countryCodeToName).map(([code, name]) => [name, code]),
 );
 
 /**
